@@ -1,177 +1,366 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Love % Calculator</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title>
+
 <style>
-  :root{--bg:#0f1724;--card:#0b1220;--accent:#ff6b81;--muted:#9aa7bf}
-  *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;background:linear-gradient(180deg,#071427,#071a2b);color:#e6eef8;font-family:Inter, system-ui, Arial}
-  .wrap{max-width:760px;margin:44px auto;padding:20px}
-  .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:22px;border-radius:14px;box-shadow:0 10px 30px rgba(2,6,23,0.7)}
-  h1{margin:0 0 8px;font-size:22px}
-  p.lead{margin:0 0 16px;color:var(--muted)}
-  .row{display:flex;gap:12px;margin-bottom:12px}
-  input[type=text]{flex:1;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
-  button{background:var(--accent);border:0;color:#fff;padding:10px 14px;border-radius:10px;cursor:pointer}
-  .result{margin-top:16px;padding:14px;border-radius:12px;background:linear-gradient(90deg,rgba(255,107,129,0.08),transparent);display:flex;align-items:center;gap:14px}
-  .meter{width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.03);font-weight:700}
-  .msg{flex:1}
-  .small{font-size:13px;color:var(--muted)}
-  .controls{display:flex;gap:8px;margin-top:10px}
-  .adbox{margin-top:14px;padding:12px;border-radius:10px;border:1px dashed rgba(255,255,255,0.03);color:var(--muted);text-align:center}
-  footer{margin-top:14px;color:var(--muted);font-size:13px;text-align:center}
-  @media(max-width:600px){.row{flex-direction:column}}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    background:linear-gradient(135deg,#0f172a,#111827,#000);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+}
+
+/* Glass Card */
+
+.card{
+    width:380px;
+    padding:40px 30px;
+    text-align:center;
+    border-radius:28px;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.12);
+    backdrop-filter:blur(6px);
+    position:relative;
+    z-index:10;
+    box-shadow:0 0 40px rgba(255,105,180,0.15);
+}
+
+/* Heading */
+
+.card h1{
+    font-size:38px;
+    color:white;
+    margin-bottom:18px;
+}
+
+/* Text */
+
+.card p{
+    color:#e2e8f0;
+    line-height:1.8;
+    font-size:17px;
+}
+
+/* Button */
+
+.openBtn{
+    margin-top:28px;
+    padding:14px 30px;
+    border:none;
+    border-radius:50px;
+    background:#ff4d6d;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+    font-weight:600;
+}
+
+.openBtn:hover{
+    transform:scale(1.08);
+    background:#ff2e55;
+}
+
+/* Popup */
+
+.popup{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:330px;
+    background:#111827;
+    border-radius:24px;
+    padding:30px;
+    text-align:center;
+    display:none;
+    z-index:100;
+    box-shadow:0 0 40px rgba(255,255,255,0.12);
+}
+
+/* Popup Text */
+
+.popup h2{
+    color:white;
+    margin-bottom:30px;
+    font-size:30px;
+}
+
+/* Buttons */
+
+.btnArea{
+    position:relative;
+    height:120px;
+}
+
+.yesBtn,
+.noBtn{
+    position:absolute;
+    padding:12px 24px;
+    border:none;
+    border-radius:40px;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:600;
+    transition:0.2s;
+}
+
+.yesBtn{
+    left:40px;
+    background:#ff4d6d;
+    color:white;
+}
+
+.noBtn{
+    right:40px;
+    background:white;
+    color:black;
+}
+
+/* Final Message */
+
+.final{
+    display:none;
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    z-index:200;
+}
+
+.final h1{
+    color:#ff4d6d;
+    font-size:48px;
+    margin-bottom:15px;
+}
+
+.final p{
+    color:white;
+    font-size:22px;
+}
+
+/* Rain */
+
+.rain{
+    position:absolute;
+    width:2px;
+    height:80px;
+    background:linear-gradient(transparent,rgba(255,255,255,0.7));
+    animation:rain linear infinite;
+}
+
+@keyframes rain{
+    0%{
+        transform:translateY(-100vh);
+    }
+    100%{
+        transform:translateY(100vh);
+    }
+}
+
+/* Flowers */
+
+.flower{
+    position:absolute;
+    top:-50px;
+    animation:fall linear infinite;
+    opacity:0.9;
+}
+
+@keyframes fall{
+    0%{
+        transform:translateY(-10vh) rotate(0deg);
+    }
+    100%{
+        transform:translateY(110vh) rotate(360deg);
+    }
+}
+
+/* Hearts */
+
+.heart{
+    position:absolute;
+    color:#ff4d6d;
+    font-size:22px;
+    animation:heartUp 4s linear forwards;
+}
+
+@keyframes heartUp{
+    0%{
+        transform:translateY(0) scale(1);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-250px) scale(1.8);
+        opacity:0;
+    }
+}
+
 </style>
 </head>
+
 <body>
-  <div class="wrap">
-    <div class="card">
-      <h1>Love % Calculator 💖</h1>
-      <p class="lead">Type two names and see the love compatibility percentage. Fun & deterministic — share with friends!</p>
 
-      <div class="row">
-        <input id="nameA" type="text" placeholder="Your name (e.g. Rahul)" />
-        <input id="nameB" type="text" placeholder="Partner's name (e.g. Priya)" />
-      </div>
+<!-- Main Card -->
 
-      <div class="controls">
-        <button id="calcBtn">Calculate</button>
-        <button id="randomBtn">Try Random</button>
-        <button id="clearBtn">Clear</button>
-        <div style="flex:1"></div>
-        <button id="shareBtn">Copy Result</button>
-      </div>
-<a href="https://cash-booster.io/?r=babano1"><img src="https://cash-booster.io/img/tools/125_125.gif?v=3"></a>
-      <div id="result" class="result" style="display:none;">
-        <div class="meter" id="meter">0%</div>
-        <div class="msg">
-          <div id="headline" style="font-weight:700">No result yet</div>
-          <div id="sub" class="small">Enter names and press Calculate.</div>
-        </div>
-      </div>
+<div class="card">
 
-      <div class="adbox" id="adBox">
-        <!-- Ad placeholder: paste Adsterra/other ad script here after deploying -->
-        Ad placeholder — paste ad script here after deployment.
-      </div>
+    <h1>Hey You ❤️</h1>
+
+    <p>
+        I know you're angry 🥺<br><br>
+
+        But honestly...<br>
+        nothing feels good when you're upset with me.
+        <br><br>
+
+        Please smile once for me 🌸
+    </p>
+
+    <button class="openBtn" onclick="openPopup()">
+        Open Message 💌
+    </button>
+
+</div>
+
+<!-- Popup -->
+
+<div class="popup" id="popup">
+
+    <h2>Do You Love Me? ❤️</h2>
+
+    <div class="btnArea">
+
+        <button class="yesBtn" onclick="yesLove()">
+            Yes 💖
+        </button>
+
+        <button class="noBtn" id="noBtn">
+            No 😭
+        </button>
 
     </div>
-    <footer>Made for fun. Not scientifically accurate ❤️</footer>
-  </div>
+
+</div>
+
+<!-- Final Message -->
+
+<div class="final" id="final">
+
+    <h1>I Knew It ❤️</h1>
+
+    <p>
+        You're the prettiest part of my life 🌸
+    </p>
+
+</div>
 
 <script>
-  // Simple deterministic love algorithm
-  // Steps:
-  // 1. Normalize names (letters only, lowercase)
-  // 2. Convert each char to code, sum them separately
-  // 3. Combine sums with prime multipliers and reduce to 0-100
 
-  function normalize(s){
-    return (s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
-  }
+/* Rain */
 
-  function nameScore(s){
-    s = normalize(s);
-    if(!s) return 0;
-    let score = 0;
-    for(let i=0;i<s.length;i++){
-      score += s.charCodeAt(i) * (i+1);
+for(let i=0;i<100;i++){
+
+    let rain=document.createElement("div");
+
+    rain.classList.add("rain");
+
+    rain.style.left=Math.random()*100+"vw";
+
+    rain.style.animationDuration=(0.5+Math.random())+"s";
+
+    rain.style.opacity=Math.random();
+
+    document.body.appendChild(rain);
+}
+
+/* Flowers */
+
+const flowers=["🌸","🌹","🌺","💮"];
+
+for(let i=0;i<30;i++){
+
+    let flower=document.createElement("div");
+
+    flower.classList.add("flower");
+
+    flower.innerHTML=flowers[Math.floor(Math.random()*flowers.length)];
+
+    flower.style.left=Math.random()*100+"vw";
+
+    flower.style.fontSize=(20+Math.random()*15)+"px";
+
+    flower.style.animationDuration=(5+Math.random()*5)+"s";
+
+    document.body.appendChild(flower);
+}
+
+/* Open Popup */
+
+function openPopup(){
+
+    document.getElementById("popup").style.display="block";
+}
+
+/* Moving No Button */
+
+const noBtn=document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover",()=>{
+
+    let x=Math.random()*180;
+
+    let y=Math.random()*70;
+
+    noBtn.style.left=x+"px";
+
+    noBtn.style.top=y+"px";
+});
+
+/* Yes Button */
+
+function yesLove(){
+
+    document.getElementById("popup").style.display="none";
+
+    document.getElementById("final").style.display="block";
+
+    for(let i=0;i<40;i++){
+
+        let heart=document.createElement("div");
+
+        heart.classList.add("heart");
+
+        heart.innerHTML="❤️";
+
+        heart.style.left=Math.random()*100+"vw";
+
+        heart.style.top="100vh";
+
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{
+            heart.remove();
+        },4000);
     }
-    // mix a bit
-    score = (score * 7 + s.length*13) >>> 0;
-    return score;
-  }
-
-  function lovePercent(a,b){
-    const sa = nameScore(a);
-    const sb = nameScore(b);
-    // combine and map to 0-100
-    const combined = Math.abs(Math.floor((sa * 31 + sb * 37) % 101));
-    // small tweak to avoid 0 for non-empty names
-    if((normalize(a) || normalize(b)) && combined === 0) return 3 + ((sa+sb)%7);
-    return combined;
-  }
-
-  // messages by range
-  function messageFor(percent){
-    if(percent >= 95) return 'Soulmates — kya baat hai!';
-    if(percent >= 80) return 'Perfect match — bahut strong!';
-    if(percent >= 60) return 'Bahut accha connection.';
-    if(percent >= 40) return 'Thik-thak, kaam karna padega.';
-    if(percent >= 20) return 'Needs effort — communication zaruri.';
-    return 'Low compatibility — friends sabse accha hai.';
-  }
-
-  const nameA = document.getElementById('nameA');
-  const nameB = document.getElementById('nameB');
-  const calcBtn = document.getElementById('calcBtn');
-  const randomBtn = document.getElementById('randomBtn');
-  const clearBtn = document.getElementById('clearBtn');
-  const resultEl = document.getElementById('result');
-  const meter = document.getElementById('meter');
-  const headline = document.getElementById('headline');
-  const sub = document.getElementById('sub');
-  const shareBtn = document.getElementById('shareBtn');
-
-  function showResult(a,b,pc){
-    resultEl.style.display = 'flex';
-    // animate number
-    let start = 0;
-    const dur = 700;
-    const startTime = performance.now();
-    function tick(now){
-      const t = Math.min(1,(now-startTime)/dur);
-      const val = Math.floor(start + (pc - start) * t);
-      meter.textContent = val + '%';
-      if(t < 1) requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-    headline.textContent = `${a.trim() || '---'} ❤ ${b.trim() || '---'} = ${pc}%`;
-    sub.textContent = messageFor(pc);
-    // store last result
-    try{ localStorage.setItem('love_last', JSON.stringify({a,b,pc,at:Date.now()})); }catch(e){}
-  }
-
-  calcBtn.onclick = ()=>{
-    const a = nameA.value;
-    const b = nameB.value;
-    if(!normalize(a) && !normalize(b)){
-      alert('Don\'t be shy — enter at least one name.');
-      return;
-    }
-    const pc = lovePercent(a,b);
-    showResult(a,b,pc);
-  }
-
-  randomBtn.onclick = ()=>{
-    const names = ['Aarav','Ananya','Rahul','Priya','Aryan','Sana','Karan','Isha','Rohan','Neha','Vikram','Simran'];
-    nameA.value = names[Math.floor(Math.random()*names.length)];
-    nameB.value = names[Math.floor(Math.random()*names.length)];
-    calcBtn.click();
-  }
-
-  clearBtn.onclick = ()=>{ nameA.value=''; nameB.value=''; resultEl.style.display='none'; }
-
-  shareBtn.onclick = ()=>{
-    const a = nameA.value||'--';
-    const b = nameB.value||'--';
-    const pcText = meter.textContent || '0%';
-    const text = `Love%: ${a} ❤ ${b} = ${pcText} — Try on this Love Calculator!`;
-    navigator.clipboard?.writeText(text).then(()=>{
-      alert('Result copied to clipboard — paste anywhere to share!');
-    }).catch(()=>{ prompt('Copy this result:', text); });
-  }
-
-  // restore last
-  (function(){
-    try{
-      const last = JSON.parse(localStorage.getItem('love_last'));
-      if(last){ nameA.value = last.a; nameB.value = last.b; showResult(last.a,last.b,last.pc); }
-    }catch(e){}
-  })();
+}
 
 </script>
+
 </body>
 </html>
