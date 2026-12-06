@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,267 +6,258 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My Princess ♡</title>
 <style>
-:root{--pink:#ff7898;--muted:#e8cbd5;--glass:rgba(255,255,255,.085)}
+:root{--pink:#f28aa8;--rose:#ffd9e3;--text:#fff7fa;--muted:#e2cbd4}
 *{box-sizing:border-box}
-html,body{width:100%;height:100%;margin:0;overflow:hidden}
-body{height:100dvh;color:#fff7fa;font-family:Georgia,serif;background:radial-gradient(circle at 15% 15%,#663247 0,transparent 35%),radial-gradient(circle at 85% 80%,#51253c 0,transparent 38%),linear-gradient(135deg,#160f19,#26121f 55%,#120e18)}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.15;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:34px 34px}
-header{height:68px;position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:10px 4%;background:#140c14c9;border-bottom:1px solid #ffffff20;backdrop-filter:blur(14px)}
-.brand{font-size:17px;letter-spacing:1px;color:#ffd4df;white-space:nowrap}
+html,body{width:100%;height:100%;margin:0;overflow:hidden!important}
+body{height:100vh;height:100dvh;display:flex;flex-direction:column;color:var(--text);font-family:Georgia,serif;background:radial-gradient(ellipse at 8% 12%,#62354b 0,transparent 38%),radial-gradient(ellipse at 92% 90%,#49263d 0,transparent 40%),linear-gradient(135deg,#100b14,#241421 55%,#100b14)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:32px 32px}
+header{z-index:5;flex:0 0 auto;min-height:68px;padding:10px 3%;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#100b14bb;border-bottom:1px solid #ffffff20;backdrop-filter:blur(16px)}
+.brand{white-space:nowrap;font:600 14px Arial;letter-spacing:3px;color:var(--rose)}
 .brand span{color:var(--pink)}
-nav{display:flex;gap:7px;overflow-x:auto;max-width:78%;scrollbar-width:none}
+nav{display:flex;gap:7px;max-width:78%;overflow-x:auto;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
-nav button,.next{border:1px solid #ffffff26;background:#ffffff0d;color:#ffeaf0;border-radius:30px;padding:9px 13px;cursor:pointer;font-size:13px;white-space:nowrap}
-nav button.active,nav button:hover,.next{background:var(--pink);color:#24121b;border-color:var(--pink)}
-main{height:calc(100dvh - 68px);width:min(1100px,94%);margin:auto;padding:14px 0 18px;display:flex;align-items:center;justify-content:center}
-.page{display:none!important;width:100%;height:100%;min-height:0;overflow:hidden;align-items:center;justify-content:center;flex-direction:column;gap:12px;animation:fade .35s ease}
-.page.active{display:flex!important}
-@keyframes fade{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
-.panel{width:100%;max-height:calc(100% - 55px);min-height:0;overflow:hidden;background:var(--glass);border:1px solid #ffffff20;border-radius:28px;padding:clamp(18px,3.2vh,38px) clamp(18px,4vw,48px);box-shadow:0 22px 70px #0005;backdrop-filter:blur(14px)}
-.hero .panel{width:min(850px,100%);text-align:center}
-.eyebrow{color:#ff9fb5;letter-spacing:3px;text-transform:uppercase;font:11px Arial,sans-serif}
-h1{font-size:clamp(42px,7vw,76px);line-height:1.02;margin:15px 0;color:#fff0f4;font-weight:500}
-h2{font-size:clamp(27px,4.5vw,43px);font-weight:500;margin:9px 0 12px}
-p{font:15px/1.75 Arial,sans-serif;color:var(--muted);margin:9px 0}
+nav button,.next{white-space:nowrap;border:1px solid #ffffff28;background:#ffffff0b;color:#ffeaf0;border-radius:999px;padding:9px 14px;cursor:pointer;font:13px Arial}
+nav button.active,nav button:hover,.next:not(.back-btn){background:linear-gradient(135deg,#f59ab2,#d85e83);color:#25121c;border-color:transparent}
+main{position:relative;z-index:1;flex:1;min-height:0;width:94%;max-width:1180px;margin:auto;padding:12px 0;display:flex;align-items:stretch;justify-content:center;overflow:hidden}
+.page{display:none!important;width:100%;height:100%;min-height:0;overflow:hidden;align-items:center;justify-content:center;flex-direction:column;gap:10px}
+.page.active{display:flex!important;animation:appear .35s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.panel{width:100%;max-height:calc(100% - 54px);min-height:0;overflow:hidden;padding:clamp(17px,3vh,34px) clamp(18px,3.5vw,42px);border:1px solid #ffffff24;border-radius:26px;background:linear-gradient(135deg,#ffffff1b,#ffffff0b);box-shadow:0 22px 65px #0006;backdrop-filter:blur(15px)}
+.page.hero .panel{width:min(920px,100%);text-align:center;padding:clamp(24px,5vh,56px)}
+.eyebrow{font:11px Arial;letter-spacing:3px;text-transform:uppercase;color:#f49ab2;margin-bottom:10px}
+h1{font-size:clamp(42px,7vw,78px);font-weight:400;line-height:1.05;margin:12px 0;color:#fff1f5}
+h2{font-size:clamp(28px,4.4vw,46px);font-weight:400;line-height:1.1;margin:8px 0 10px;color:#fff1f5}
+p{font:15px/1.75 Arial;color:var(--muted);margin:9px 0}
 .heart{font-size:34px;color:var(--pink);margin:8px}
-.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.next{padding:11px 19px;font:14px Arial,sans-serif}
-.back-btn{background:#ffffff12!important;color:#ffeaf0!important;border-color:#ffffff35!important}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px;min-height:0}
-.photo{margin:0;min-width:0;background:#ffffff0c;border:1px solid #ffffff20;border-radius:18px;padding:7px;overflow:hidden}
-.photo img{width:100%;height:clamp(100px,19vh,190px);object-fit:contain;object-position:center;border-radius:12px;display:block;background:#100d12}
-.photo figcaption{font:12px Arial,sans-serif;color:#f7cbd7;padding:6px 3px 1px;text-align:center}
-.memory{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center}
-#p2 .panel{max-height:calc(100% - 55px)}
-#p2 .memory img{width:100%;height:clamp(220px,47vh,390px);object-fit:contain;object-position:center;transform:rotate(0deg);display:block;border:8px solid #ffe5ed;border-radius:23px;padding:5px;background:#21151d;box-shadow:0 14px 38px #0007}
-#p2 .memory p{font-size:clamp(12px,1.35vw,15px);line-height:1.75}
-.bigdate{font-size:clamp(38px,7vw,70px);color:#ff9fb5;margin:16px 0}
-.duration{font-size:clamp(42px,8vw,72px);color:#ff9fb5;margin:10px 0;font-family:Arial,sans-serif;font-weight:700;letter-spacing:2px}
-#p4 .photo.wide img{height:clamp(130px,31vh,280px);max-height:280px}
-.quote{font-size:clamp(18px,2.5vw,25px);line-height:1.6;color:#ffe5ec}
-.answer-area{position:relative;min-height:100px;display:flex;align-items:center;justify-content:center;gap:18px;margin:20px auto 5px;max-width:440px;border:1px dashed #ffffff35;border-radius:20px;padding:18px;overflow:hidden}
-.answer{border:0;border-radius:30px;padding:13px 26px;font:bold 15px Arial,sans-serif;cursor:pointer;box-shadow:0 8px 24px #0003;transition:left .18s ease,top .18s ease}
-.answer.yes{background:#ff7898;color:#24121b}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.slide-controls{flex:0 0 auto;margin:0 auto 2px}
+.next{padding:10px 18px;font-size:13px}
+.back-btn{background:#ffffff0b!important;color:#ffeaf0!important;border-color:#ffffff35!important}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.photo{margin:0;min-width:0;padding:7px;border:1px solid #ffffff22;border-radius:18px;background:#ffffff0a;overflow:hidden}
+.photo img{display:block;width:100%;height:clamp(100px,19vh,180px);object-fit:contain;object-position:center;background:#100d12;border-radius:12px}
+.photo figcaption{text-align:center;padding:7px 3px 1px;color:#f5d2dc;font:12px Arial}
+.memory{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(260px,.95fr);gap:clamp(18px,3vw,38px);align-items:center}
+.memory img{display:block;width:100%;height:min(49vh,390px);object-fit:contain;object-position:center;border:8px solid #f7e8ed;border-radius:22px;padding:5px;background:#21151d;box-shadow:0 15px 40px #0006;transform:none}
+#p2 .memory-copy p{font-size:clamp(13px,1.25vw,16px);line-height:1.85;color:#f0dce3}
+#p2 .memory-copy .signature{color:var(--pink);font:20px Georgia;margin-top:16px}
+.bigdate{font-size:clamp(42px,8vw,76px);color:#f49ab2;margin:18px 0}
+.duration{font:700 clamp(42px,8vw,76px) Arial;color:#f49ab2;margin:15px 0;letter-spacing:2px}
+.quote{font:clamp(17px,2.5vw,25px)/1.7 Georgia;color:#ffe5ec}
+.answer-area{position:relative;min-height:94px;display:flex;align-items:center;justify-content:center;gap:18px;margin:20px auto 8px;max-width:440px;border:1px dashed #ffffff30;border-radius:20px;padding:15px;overflow:hidden}
+.answer{border:0;border-radius:30px;padding:13px 26px;font:bold 15px Arial;cursor:pointer;box-shadow:0 8px 24px #0003;transition:left .18s,top .18s,transform .18s}
+.answer.yes{background:linear-gradient(135deg,#f59ab2,#d85e83);color:#24121b}
 .answer.no{background:#fff1f5;color:#6d3448}
-.success-message{color:#ff9fb5;margin-top:16px;min-height:35px}
+.success-message{color:#ffadc2;margin-top:14px;min-height:38px;font-size:clamp(22px,3vw,32px)}
+footer{display:none}
 @media(max-width:700px){
-header{height:60px;padding:7px 10px;gap:8px}
-.brand{font-size:12px}
-nav{max-width:calc(100% - 110px);gap:5px}
-nav button{padding:7px 9px;font-size:10px}
-main{height:calc(100dvh - 60px);width:94%;padding:8px 0 12px}
-.page{gap:9px}
-.panel{max-height:calc(100% - 50px);padding:14px;border-radius:20px}
-.hero .panel{width:100%}
-h1{font-size:clamp(34px,10vw,54px)}
-h2{font-size:clamp(23px,6.5vw,32px)}
-p{font-size:12px;line-height:1.55;margin:7px 0}
-.grid{gap:7px;margin-top:9px}
-.photo{padding:5px}
-.photo img{height:clamp(85px,16vh,130px)}
-.photo figcaption{font-size:10px}
-.memory{grid-template-columns:1fr 1fr;gap:10px}
-#p2 .memory img{height:clamp(150px,30vh,245px);border-width:5px;padding:3px}
-#p2 .memory p{font-size:10px;line-height:1.48}
-.bigdate{font-size:clamp(32px,8vw,48px)}
-.duration{font-size:clamp(32px,8vw,50px)}
-#p4 .photo.wide img{height:clamp(100px,23vh,180px)}
-.quote{font-size:16px}
-.next{padding:9px 13px;font-size:12px}
-.answer-area{min-height:88px;margin:12px auto 4px;padding:12px}
-.answer{padding:11px 19px;font-size:13px}
+ header{min-height:58px;padding:8px 10px;gap:8px}
+ .brand{font-size:11px;letter-spacing:1.5px}
+ nav{max-width:calc(100% - 105px);gap:5px}
+ nav button{padding:7px 9px;font-size:11px}
+ main{width:94%;padding:7px 0}
+ .panel{max-height:calc(100% - 48px);padding:14px;border-radius:20px}
+ .page.hero .panel{padding:22px 16px}
+ h1{font-size:clamp(35px,10vw,54px)}
+ h2{font-size:clamp(24px,7vw,34px)}
+ p{font-size:12px;line-height:1.55;margin:7px 0}
+ .grid{gap:7px;margin-top:9px}
+ .photo{padding:5px;border-radius:13px}
+ .photo img{height:clamp(82px,15vh,125px)}
+ .photo figcaption{font-size:10px;padding:5px 2px 0}
+ .memory{grid-template-columns:1fr 1fr;gap:10px}
+ .memory img{height:30vh;max-height:250px;border-width:5px;padding:3px}
+ .memory .eyebrow{font-size:9px;letter-spacing:1.5px}
+ #p2 .memory-copy p{font-size:11px;line-height:1.48}
+ #p2 .memory-copy .signature{font-size:15px;margin-top:8px}
+ .bigdate{font-size:clamp(34px,9vw,52px)}
+ .duration{font-size:clamp(30px,9vw,54px)}
+ .quote{font-size:clamp(15px,4vw,20px)}
+ .answer-area{min-height:84px;margin:12px auto 4px}
+ .answer{padding:11px 20px;font-size:13px}
+ .next{padding:9px 13px;font-size:12px}
 }
-@media(max-height:650px) and (min-width:701px){
-.panel{padding:12px 24px}
-.photo img{height:105px}
-#p2 .memory img{height:230px}
-#p4 .photo.wide img{height:135px}
-p{line-height:1.45;margin:5px 0}
-.page{gap:6px}
+@media(max-height:500px) and (min-width:701px){
+ header{min-height:50px}
+ .panel{padding:12px 24px}
+ .photo img{height:115px}
+ .memory img{height:36vh}
+ .page{gap:6px}
 }
 </style>
 </head>
 <body>
-
 <header>
-<div class="brand">MY PRINCESS <span>♡</span></div>
-<nav id="nav">
-<button class="active" data-page="0">Home</button>
-<button data-page="1">Her moments</button>
-<button data-page="2">My side</button>
-<button data-page="3">Our date</button>
-<button data-page="4">That call</button>
-<button data-page="5">A note</button>
-<button data-page="6">One question</button>
-</nav>
+ <div class="brand">MY PRINCESS <span>♡</span></div>
+ <nav id="nav">
+  <button class="active" data-page="0">Home</button>
+  <button data-page="1">Her moments</button>
+  <button data-page="2">My side</button>
+  <button data-page="3">Our date</button>
+  <button data-page="4">That call</button>
+  <button data-page="5">A note</button>
+  <button data-page="6">One question</button>
+ </nav>
 </header>
-
 <main>
-
 <section class="page active hero" id="p0">
-<div class="panel">
-<div class="eyebrow">A little place made with love</div>
-<div class="heart">♡</div>
-<h1>My Princess</h1>
-<p>Some people make ordinary days feel special.<br>This little website is a collection of moments I want to keep close.</p>
-</div>
-<div class="actions">
-<button class="next back-btn" data-go="6">← Back</button>
-<button class="next" data-go="1">Next Slide →</button>
-</div>
+ <div class="panel">
+  <div class="eyebrow">A little place made with love</div>
+  <div class="heart">♡</div>
+  <h1>My Princess</h1>
+  <p>Some people make ordinary days feel special.<br>This little website is a collection of moments I want to keep close.</p>
+ </div>
+ <div class="actions slide-controls">
+  <button class="next back-btn" data-go="6">← Back</button>
+  <button class="next" data-go="1">Next Slide →</button>
+ </div>
 </section>
 
 <section class="page" id="p1">
-<div class="panel">
-<div class="eyebrow">The person behind my favourite memories</div>
-<h2>Her little gallery ♡</h2>
-<p>A few pictures, a lot of memories, and one very special person.</p>
-<div class="grid">
-<figure class="photo">
-<img src="data:image/webp;base64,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" alt="My Princess photo one">
-<figcaption>A lovely moment</figcaption>
-</figure>
-
-<figure class="photo">
-<img src="data:image/webp;base64,UklGRhgQAABXRUJQVlA4WAoAAAAQAAAAXwEAtgAAQUxQSBcAAAABD3Do/4iIIBAgpOs3IKL/E0DZ/TfSAABWUDgg2g8AALCCAJ0BKmABtwA/LYC0Uq6o" alt="My Princess photo two">
-<figcaption>Her smile, her vibe</figcaption>
-</figure>
-
-<figure class="photo">
-<img src="data:image/webp;base64,UklGRhYjAABXRUJQVlA4WAoAAAAgAAAAzgAARgEASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggDCkAAJDCAJ0BKssARwE+MRiJQyIhoRMLdcwgAwSzswt9DiKUD31f5bMU39YviJJjynjo8KrprNL+G5A+5Iu8ulg5aHof3H8Q/Rl882u8Afx3gb/P/0F/V4w/l9/meoj+X/zv/WejDJq660H/pP+C88+flkDcKRQE8aXSK+yf772Ef2I67JUrCtnE79kD/JB3oVbvdymm9dGj5RgOiEl5+NVlL7ttcO/B+R98m6wxSf/4G7br0x9b3Fm6x29Qo89d" alt="My Princess photo three">
-<figcaption>One more favourite</figcaption>
-</figure>
-
-<figure class="photo">
-<img src="data:image/webp;base64,UklGRlYhAABXRUJQVlA4WAoAAAAwAAAA4gAAqAEASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggDCkAAJDCAJ0BKssARwE+MRiJQyIhoRMLdcwgAwSzswt9DiKUD31f5bMU39YviJJjynjo8KrprNL+G5A+5Iu8ulg5aHof3H8Q/Rl882u8Afx3gb/P/0F/V4w/l9/meoj+X/zv/WejDJq660H/pP+C88+flkDcKRQE8aXSK+yf772Ef2I67JUrCtnE79kD/JB3oVbvdymm9dGj5RgOiEl5+NVlL7ttcO/B+R98m6wxSf/4G7br0x9b3Fm6x29Qo89d" alt="My Princess photo four">
-<figcaption>Simply her ♡</figcaption>
-</figure>
-</div>
-</div>
-<div class="actions">
-<button class="next back-btn" data-go="0">← Back</button>
-<button class="next" data-go="2">Next Slide →</button>
-</div>
+ <div class="panel">
+  <div class="eyebrow">The person behind my favourite memories</div>
+  <h2>Her little gallery ♡</h2>
+  <p>A few pictures, a lot of memories, and one very special person.</p>
+  <div class="grid">
+   <figure class="photo">
+    <img alt="My Princess photo one" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA...">
+    <figcaption>A lovely moment</figcaption>
+   </figure>
+   <figure class="photo">
+    <img alt="My Princess photo two" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA...">
+    <figcaption>Her smile, her vibe</figcaption>
+   </figure>
+   <figure class="photo">
+    <img alt="My Princess photo three" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA...">
+    <figcaption>One more favourite</figcaption>
+   </figure>
+   <figure class="photo">
+    <img alt="My Princess photo four" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA...">
+    <figcaption>Simply her ♡</figcaption>
+   </figure>
+  </div>
+ </div>
+ <div class="actions slide-controls">
+  <button class="next back-btn" data-go="0">← Back</button>
+  <button class="next" data-go="2">Next Slide →</button>
+ </div>
 </section>
 
 <section class="page" id="p2">
-<div class="panel memory">
-<div>
-<div class="eyebrow">A little something from my heart</div>
-<h2>My Side ♡</h2>
-<p>I don't know if I can ever find enough words to explain how important you are to me. I just want you to know that I truly love you. You are not just someone special in my life; you are one of the most important parts of it.<br><br>
-You make my ordinary days beautiful. Your smile makes me happy, your presence means more than you realise, and even the smallest moments with you become precious memories.<br><br>
-I care about your happiness, your dreams, your feelings, and everything about you. I want to be someone who supports you, understands you, and makes you feel valued.<br><br>
-I may not always express my feelings perfectly, but please never doubt how much you mean to me.<br>
-<strong>You are precious to me, My Princess. I am genuinely lucky to have you in my life. I love you, more than words can explain. ❤️</strong></p>
-<div class="heart">♡</div>
-</div>
-<img src="data:image/webp;base64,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" alt="My photo">
-</div>
-<div class="actions">
-<button class="next back-btn" data-go="1">← Back</button>
-<button class="next" data-go="3">Next Slide →</button>
-</div>
+ <div class="panel">
+  <div class="eyebrow">A little something from my heart</div>
+  <div class="memory">
+   <img alt="A picture of me" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA...">
+   <div class="memory-copy">
+    <h2>My Side ♡</h2>
+    <p>I don't know if I can ever find enough words to explain how important you are to me. I just want you to know that I truly love you, and that you are one of the most important people in my life.</p>
+    <p>You make my ordinary days feel brighter. Your smile can make me happy, and even the smallest moments with you become memories I want to keep. I care about your happiness, your dreams, your feelings, and all the little things that make you who you are.</p>
+    <p>I may not always express my feelings perfectly, but please never doubt how much you mean to me. You matter to me more than I can explain, and I feel genuinely lucky to have you in my life.</p>
+    <p class="signature">I love you, My Princess. ❤️</p>
+   </div>
+  </div>
+ </div>
+ <div class="actions slide-controls">
+  <button class="next back-btn" data-go="1">← Back</button>
+  <button class="next" data-go="3">Next Slide →</button>
+ </div>
 </section>
 
 <section class="page hero" id="p3">
-<div class="panel">
-<div class="eyebrow">A date to keep close</div>
-<h2>One special day</h2>
-<div class="bigdate">02 · 12 · 2026</div>
-<p>02/12/2026 — the day we met. A date I will always keep close to my heart.</p>
-<div class="heart">♡</div>
-</div>
-<div class="actions">
-<button class="next back-btn" data-go="2">← Back</button>
-<button class="next" data-go="4">Next Slide →</button>
-</div>
+ <div class="panel">
+  <div class="eyebrow">A date to keep close</div>
+  <h2>One special day</h2>
+  <div class="bigdate">02 · 12 · 2026</div>
+  <p>02/12/2026 — the day we met. A date I will always keep close to my heart.</p>
+  <div class="heart">♡</div>
+ </div>
+ <div class="actions slide-controls">
+  <button class="next back-btn" data-go="2">← Back</button>
+  <button class="next" data-go="4">Next Slide →</button>
+ </div>
 </section>
 
 <section class="page" id="p4">
-<div class="panel">
-<div class="eyebrow">A memory from our call</div>
-<h2>42 minutes, 21 seconds</h2>
-<div class="duration">42:21</div>
-<p>Just one call screenshot, but a memory worth saving. Sometimes the simplest moments become the sweetest ones.</p>
-<figure class="photo wide">
-<img src="data:image/webp;base64,UklGRvxAAABXRUJQVlA4WAoAAAAwAAAAiAQAogIASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZBTFBIOgAAAAEPcOj/iIhAJgxB/+y8i+j/BOTP8h//8R//8R//8R//8R//8R//8R//8R//8R//8R//8R//8R//bQNWUDggzD4AAFCkAZ0BKokEowI+MRiLRCIhoRB5DHQgAwSzt34QjC3MDfK6f5PL1v+0iHf/8/8w90vg6eIPDp9M//XtP8j0qfoC+QB0vvJV/k+ABrMBl7UZ4X+7/s1+UPYqcdfTv1F+WncI1R5f3j36V/uP7v+7/+l+bP+39U36Z/2PuB/p//nv8V/kf12+Mv1Wfuj6gf6d/ev+H/gv30+Wn/N/sp7mf8J6gf9G/u3/T9cj2Kf2/9hz+g/6T0z//d/qvhM/q/+l/+P+x+BL+f/3z/wfn/8gHoAdQf4T/6v79+PPxi+K/ZD8qOvN8w+zf9v/8nY861/6HoX/Iftt+D/wf7h/3f93Pl//X+Fvqx9QX8c/mH97/Kf+4fun6xneo2t/y3qEezf0X/S/2z90v776eP8h6VfaD/Ye4D/N/6t/mfzq9cHxHvQ/YC/on9y/6/+S927+2/8P+6/zf7X+579H/zf/V/zH70/QX/Nv6x/t/8V+8f+T/////8m3o6fueFuvhsB8XQYbc6uZ3eXosjFkHbRt4FcR5NdCYpxNVhSaQyziiCsEkK02oAg9YFrhAKqAIPWBa4QCqgCD1gWuEAqA== " alt="Our video call screenshot">
-<figcaption>That call ♡</figcaption>
-</figure>
-</div>
-<div class="actions">
-<button class="next back-btn" data-go="3">← Back</button>
-<button class="next" data-go="5">Next Slide →</button>
-</div>
+ <div class="panel">
+  <div class="eyebrow">A memory from our call</div>
+  <h2>42 minutes, 21 seconds</h2>
+  <div class="duration">42:21</div>
+  <p>Just one call screenshot, but a memory worth saving. Sometimes the simplest moments become the sweetest ones.</p>
+  <figure class="photo wide">
+   <img alt="Our video call screenshot" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA...">
+   <figcaption>That call ♡</figcaption>
+  </figure>
+ </div>
+ <div class="actions slide-controls">
+  <button class="next back-btn" data-go="3">← Back</button>
+  <button class="next" data-go="5">Next Slide →</button>
+ </div>
 </section>
 
 <section class="page hero" id="p5">
-<div class="panel">
-<div class="eyebrow">A little note for you</div>
-<h2>Dear My Princess,</h2>
-<p class="quote">Thank you for being a beautiful part of my days. I may not always find the perfect words, but I hope you know that you are special to me. Here's to more calls, more smiles, more memories, and many little moments together.</p>
-<div class="heart">Always with a smile, ♡</div>
-<p>Made with care, just for you.</p>
-</div>
-<div class="actions">
-<button class="next back-btn" data-go="4">← Back</button>
-<button class="next" data-go="6">Next Slide →</button>
-</div>
+ <div class="panel">
+  <div class="eyebrow">A little note for you</div>
+  <h2>Dear My Princess,</h2>
+  <p class="quote">Thank you for being a beautiful part of my days. I may not always find the perfect words, but I hope you know that you are special to me. Here's to more calls, more smiles, more memories, and many little moments together.</p>
+  <div class="heart">Always with a smile, ♡</div>
+  <p>Made with care, just for you.</p>
+ </div>
+ <div class="actions slide-controls">
+  <button class="next back-btn" data-go="4">← Back</button>
+  <button class="next" data-go="6">Next Slide →</button>
+ </div>
 </section>
 
 <section class="page hero" id="p6">
-<div class="panel">
-<div class="eyebrow">One last little question</div>
-<div class="heart">♡</div>
-<h2>Do you love me?</h2>
-<p>Choose honestly… but I have a feeling about that NO button. 🥹</p>
-<div class="answer-area" id="answerArea">
-<button class="answer yes" id="yesBtn">YES ❤️</button>
-<button class="answer no" id="noBtn">NO 🙈</button>
-</div>
-<h2 class="success-message" id="successMessage" aria-live="polite"></h2>
-</div>
-<div class="actions">
-<button class="next back-btn" data-go="5">← Back</button>
-<button class="next" data-go="0">Next Slide →</button>
-</div>
+ <div class="panel">
+  <div class="eyebrow">One last little question</div>
+  <div class="heart">♡</div>
+  <h2>Do you love me?</h2>
+  <p>Choose honestly… 🥹</p>
+  <div class="answer-area" id="answerArea">
+   <button class="answer yes" id="yesBtn">YES ❤️</button>
+   <button class="answer no" id="noBtn">NO 🙈</button>
+  </div>
+  <h2 class="success-message" id="successMessage" aria-live="polite"></h2>
+ </div>
+ <div class="actions slide-controls">
+  <button class="next back-btn" data-go="5">← Back</button>
+  <button class="next" data-go="0">Start Again ↻</button>
+ </div>
 </section>
-
 </main>
-
 <script>
 const pages=[...document.querySelectorAll('.page')];
 const nav=[...document.querySelectorAll('nav button')];
-
 function showPage(n){
- const i=(n+pages.length)%pages.length;
- pages.forEach((p,j)=>p.classList.toggle('active',j===i));
- nav.forEach((b,j)=>b.classList.toggle('active',j===i));
+ const index=(n+pages.length)%pages.length;
+ pages.forEach((p,i)=>p.classList.toggle('active',i===index));
+ nav.forEach((b,i)=>b.classList.toggle('active',i===index));
 }
-
 nav.forEach(b=>b.addEventListener('click',()=>showPage(Number(b.dataset.page))));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(Number(b.dataset.go))));
-
 const noBtn=document.getElementById('noBtn');
 const yesBtn=document.getElementById('yesBtn');
-const area=document.getElementById('answerArea');
-
-function moveNo(){
- const a=area.getBoundingClientRect();
- const b=noBtn.getBoundingClientRect();
+const answerArea=document.getElementById('answerArea');
+const successMessage=document.getElementById('successMessage');
+function moveNoButton(){
+ const area=answerArea.getBoundingClientRect();
+ const button=noBtn.getBoundingClientRect();
+ const maxX=Math.max(0,area.width-button.width-12);
+ const maxY=Math.max(0,area.height-button.height-12);
  noBtn.style.position='absolute';
- noBtn.style.left=(6+Math.random()*Math.max(0,a.width-b.width-12))+'px';
- noBtn.style.top=(6+Math.random()*Math.max(0,a.height-b.height-12))+'px';
+ noBtn.style.left=(6+Math.random()*maxX)+'px';
+ noBtn.style.top=(6+Math.random()*maxY)+'px';
+ noBtn.style.transform='rotate('+(Math.random()*18-9)+'deg)';
 }
-
-noBtn.addEventListener('mouseenter',moveNo);
-noBtn.addEventListener('click',moveNo);
-noBtn.addEventListener('touchstart',e=>{e.preventDefault();moveNo();},{passive:false});
-
+noBtn.addEventListener('mouseenter',moveNoButton);
+noBtn.addEventListener('click',moveNoButton);
+noBtn.addEventListener('touchstart',e=>{e.preventDefault();moveNoButton()},{passive:false});
 yesBtn.addEventListener('click',()=>{
- document.getElementById('successMessage').textContent='GOOD GIRL! ❤️🥹';
+ successMessage.textContent='GOOD GIRL! ❤️🥹';
  yesBtn.disabled=true;
  noBtn.style.display='none';
+ yesBtn.textContent='YES! ❤️';
 });
 </script>
 </body>
