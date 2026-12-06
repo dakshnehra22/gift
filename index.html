@@ -1,0 +1,466 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little World ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+  --pink: #ff8bb9;
+  --light: #ffd5e5;
+  --bg: #10070e;
+  --glass: rgba(255,255,255,.065);
+}
+
+* {margin:0;padding:0;box-sizing:border-box}
+
+body {
+  font-family:'Poppins',sans-serif;
+  background:var(--bg);
+  color:white;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+body:before {
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at 15% 20%,#79254d55,transparent 35%),
+    radial-gradient(circle at 85% 75%,#a12d6150,transparent 35%);
+  z-index:-2;
+}
+
+#particles {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+  overflow:hidden;
+}
+
+.heart {
+  position:absolute;
+  bottom:-30px;
+  color:#ff80b3;
+  animation:floatUp linear forwards;
+  opacity:.6;
+}
+
+@keyframes floatUp {
+  to {transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+
+.page {
+  min-height:100vh;
+  display:none;
+  padding:50px 22px 110px;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  animation:show .65s ease;
+}
+
+.page.active {display:flex}
+
+@keyframes show {
+  from {opacity:0;transform:translateY(20px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+h1,h2,.serif {
+  font-family:'Playfair Display',serif;
+}
+
+h1 {
+  font-size:clamp(35px,8vw,55px);
+  color:var(--light);
+  margin:12px 0;
+}
+
+h2 {color:var(--pink);margin:12px 0}
+
+p {
+  color:#eacbd8;
+  font-size:14px;
+  line-height:2;
+}
+
+.tag {
+  color:var(--pink);
+  letter-spacing:4px;
+  text-transform:uppercase;
+  font-size:10px;
+}
+
+.big-heart {
+  font-size:75px;
+  margin:20px;
+  animation:heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+  50% {transform:scale(1.15)}
+}
+
+.card {
+  width:100%;
+  max-width:470px;
+  padding:28px 22px;
+  background:var(--glass);
+  border:1px solid #ff9ec533;
+  border-radius:24px;
+  backdrop-filter:blur(15px);
+  box-shadow:0 15px 60px #0006;
+  margin:20px auto;
+}
+
+.btn {
+  border:1px solid #ff9ec5;
+  background:linear-gradient(120deg,#b93469,#ed669b);
+  color:white;
+  padding:14px 29px;
+  border-radius:40px;
+  font-size:13px;
+  font-family:inherit;
+  margin-top:24px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.btn:hover {transform:translateY(-3px);box-shadow:0 8px 25px #ff5d9c55}
+
+.gallery {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+  width:100%;
+  max-width:480px;
+  margin:20px auto;
+}
+
+.pic {
+  background:#fff;
+  padding:7px 7px 13px;
+  border-radius:5px;
+  color:#6e2646;
+  transform:rotate(-2deg);
+  transition:.3s;
+  text-decoration:none;
+}
+
+.pic:nth-child(even) {transform:rotate(2deg)}
+.pic:hover {transform:rotate(0) scale(1.04)}
+
+.pic img {
+  width:100%;
+  height:205px;
+  object-fit:cover;
+  display:block;
+  background:#eed9e3;
+}
+
+.pic span {
+  display:block;
+  padding-top:9px;
+  font-family:'Playfair Display',serif;
+  font-size:13px;
+}
+
+.note {
+  font-family:'Playfair Display',serif;
+  font-size:19px;
+  line-height:1.9;
+  color:#ffe0ed;
+}
+
+.date {
+  font-size:42px;
+  color:var(--pink);
+  font-family:'Playfair Display',serif;
+  margin:20px 0;
+}
+
+.time {
+  font-size:58px;
+  color:var(--pink);
+  font-weight:600;
+  letter-spacing:3px;
+  margin:18px 0;
+}
+
+.call-photo {
+  width:150px;
+  height:auto;
+  border-radius:15px;
+  margin:15px auto;
+  display:block;
+}
+
+.navigation {
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  background:#10070eea;
+  backdrop-filter:blur(18px);
+  border-top:1px solid #ffffff15;
+  padding:14px 12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:20px;
+  z-index:20;
+}
+
+.navigation button {
+  border:0;
+  background:#bd3d70;
+  color:white;
+  padding:11px 22px;
+  border-radius:30px;
+  cursor:pointer;
+}
+
+#count {color:#ffb1cf;font-size:12px}
+
+.line {
+  width:50px;
+  height:2px;
+  background:var(--pink);
+  margin:20px auto;
+}
+
+footer {
+  color:#b58b9d;
+  font-size:11px;
+  margin-top:25px;
+}
+
+@media(max-width:400px) {
+  .pic img {height:165px}
+  .navigation {gap:12px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<!-- PAGE 1 -->
+<section class="page active">
+  <div class="tag">A little something for you</div>
+  <div class="big-heart">♡</div>
+  <h1>Our Little World</h1>
+  <p>Two people, many memories<br>and one beautiful story.</p>
+  <div class="line"></div>
+  <h2>Hey, My Simerella! ❤️</h2>
+  <p>I made this little website just for you.</p>
+  <button class="btn" onclick="go(1)">OPEN YOUR SURPRISE →</button>
+  <footer>Made with love by Daksh</footer>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page">
+  <div class="tag">The girl behind my smile</div>
+  <h1>My Favourite Girl</h1>
+  <p>Some pictures of my favourite person.</p>
+
+  <div class="gallery">
+
+    <a class="pic" href="https://ibb.co/qMkJhCtt" target="_blank">
+      <img src="https://ibb.co/qMkJhCtt" alt="Her picture">
+      <span>Pretty Girl ♡</span>
+    </a>
+
+    <a class="pic" href="https://ibb.co/6Lq3j2n" target="_blank">
+      <img src="https://ibb.co/6Lq3j2n" alt="Her picture">
+      <span>My Happiness ♡</span>
+    </a>
+
+    <a class="pic" href="https://ibb.co/KxpgkNkC" target="_blank">
+      <img src="https://ibb.co/KxpgkNkC" alt="Her picture">
+      <span>My Simerella ♡</span>
+    </a>
+
+    <a class="pic" href="https://ibb.co/dJzk2b4Z" target="_blank">
+      <img src="https://ibb.co/dJzk2b4Z" alt="Her picture">
+      <span>Simply Special ♡</span>
+    </a>
+
+  </div>
+  <p>Every picture has its own little magic. ❤️</p>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page">
+  <div class="tag">And this is me</div>
+  <h1>Your Daksh</h1>
+
+  <div class="card">
+    <a href="https://ibb.co/NdMGQbyM" target="_blank">
+      <img
+        src="https://ibb.co/NdMGQbyM"
+        alt="Daksh"
+        style="width:100%;height:320px;object-fit:cover;border-radius:15px;"
+      >
+    </a>
+    <h2>A Little About Me</h2>
+    <p>
+      Sometimes I overthink,<br>
+      sometimes I act stupid,<br>
+      but one thing is always true...
+      <br><br>
+      I really care about you. ❤️
+    </p>
+  </div>
+</section>
+
+<!-- PAGE 4 -->
+<section class="page">
+  <div class="tag">A special memory</div>
+  <h1>The Day We Met</h1>
+
+  <div class="card">
+    <div class="big-heart">💗</div>
+    <div class="date">02.12.2026</div>
+    <div class="line"></div>
+    <h2>Our First Meeting</h2>
+    <p class="note">
+      Finally, we met each other!<br>
+      A day that became a special<br>
+      part of our story.
+    </p>
+    <p style="margin-top:20px">
+      One date, countless feelings.<br>
+      A memory to keep forever. ❤️
+    </p>
+  </div>
+</section>
+
+<!-- PAGE 5 -->
+<section class="page">
+  <div class="tag">One more beautiful memory</div>
+  <h1>Our First Call</h1>
+
+  <div class="card">
+    <div class="big-heart">📞</div>
+
+    <p>Our call lasted</p>
+    <div class="time">42:21</div>
+    <h2>42 Minutes & 21 Seconds</h2>
+
+    <div class="line"></div>
+
+    <p class="note">
+      So many things to talk about,<br>
+      and still not enough time.
+    </p>
+
+    <a href="https://ibb.co/m5sgzBnb" target="_blank">
+      <img class="call-photo"
+        src="https://ibb.co/m5sgzBnb"
+        alt="Our call screenshot">
+    </a>
+
+    <p>One call, a special memory. ❤️</p>
+  </div>
+</section>
+
+<!-- PAGE 6 -->
+<section class="page">
+  <div class="tag">From my heart</div>
+  <div class="big-heart">❤️</div>
+  <h1>For My Simerella</h1>
+
+  <div class="card">
+    <p class="note">
+      I don't know how to explain everything
+      I feel for you.
+      <br><br>
+      But I know that you are very special
+      to me.
+      <br><br>
+      I want to make many more memories
+      with you, laugh with you and share
+      all my little moments with you.
+      <br><br>
+      Thank you for being a part
+      of my life.
+    </p>
+
+    <div class="line"></div>
+    <h1>I LOVE YOU ❤️</h1>
+    <p>More than words can say.</p>
+  </div>
+
+  <button class="btn" onclick="go(0)">READ OUR STORY AGAIN ↻</button>
+  <footer>Made specially for you by Daksh ♡</footer>
+</section>
+
+<!-- NAVIGATION -->
+<div class="navigation">
+  <button onclick="previous()">← Back</button>
+  <span id="count">1 / 6</span>
+  <button onclick="next()">Next →</button>
+</div>
+
+<script>
+let current = 0;
+const pages = document.querySelectorAll('.page');
+
+function go(index) {
+  pages[current].classList.remove('active');
+  current = index;
+  pages[current].classList.add('active');
+  document.getElementById('count').innerText =
+    (current + 1) + " / " + pages.length;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function next() {
+  if(current < pages.length - 1) go(current + 1);
+}
+
+function previous() {
+  if(current > 0) go(current - 1);
+}
+
+// Floating hearts
+function createHeart() {
+  const h = document.createElement('div');
+  h.className = 'heart';
+  h.innerText = ['♡','♥','💕','💗'][Math.floor(Math.random()*4)];
+  h.style.left = Math.random()*100 + 'vw';
+  h.style.fontSize = (14 + Math.random()*20) + 'px';
+  h.style.animationDuration = (6 + Math.random()*5) + 's';
+  document.getElementById('particles').appendChild(h);
+  setTimeout(() => h.remove(),11000);
+}
+
+setInterval(createHeart,600);
+
+// Swipe navigation
+let touchStart = 0;
+document.addEventListener('touchstart',e => {
+  touchStart = e.changedTouches[0].screenX;
+},{passive:true});
+
+document.addEventListener('touchend',e => {
+  let diff = e.changedTouches[0].screenX - touchStart;
+  if(Math.abs(diff)>80) {
+    if(diff<0) next();
+    else previous();
+  }
+},{passive:true});
+</script>
+
+</body>
+</html>
