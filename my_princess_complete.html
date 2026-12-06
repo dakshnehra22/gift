@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Princess ♡</title>
+<style>
+:root{--pink:#ff7898;--rose:#ffd0dc;--ink:#fff7fa;--muted:#e7cbd5;--glass:rgba(255,255,255,.09)}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden}
+body{color:var(--ink);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(circle at 15% 15%,#663247 0,transparent 35%),radial-gradient(circle at 85% 80%,#51253c 0,transparent 38%),linear-gradient(135deg,#160f19,#26121f 55%,#120e18)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.17;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:34px 34px}
+header{position:absolute;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px clamp(14px,4vw,48px);background:rgba(20,12,20,.72);backdrop-filter:blur(14px);border-bottom:1px solid #ffffff18}
+.brand{font-size:15px;letter-spacing:1.5px;color:#ffd4df;white-space:nowrap}.brand span{color:var(--pink)}
+nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+nav button,.next{border:1px solid #ffffff26;background:#ffffff0d;color:#ffeaf0;border-radius:30px;padding:8px 12px;cursor:pointer;font:12px Arial,sans-serif;transition:.2s}
+nav button.active,nav button:hover,.next{background:var(--pink);color:#24121b;border-color:var(--pink)}
+main{position:relative;width:100%;height:100%;margin:0}
+.page{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:78px 16px 18px;overflow:hidden;animation:fade .35s ease}
+.page.active{display:flex}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{min-height:0}
+.panel{width:min(1000px,100%);max-height:100%;overflow:auto;background:var(--glass);border:1px solid #ffffff20;border-radius:25px;padding:clamp(18px,3vw,38px);box-shadow:0 22px 70px #0005;backdrop-filter:blur(14px);text-align:center;scrollbar-width:thin;scrollbar-color:#a85b77 transparent}
+.eyebrow{color:#ff9fb5;letter-spacing:3px;text-transform:uppercase;font:11px Arial,sans-serif}
+h1{font-size:clamp(42px,8vw,76px);line-height:1.02;margin:16px 0;color:#fff0f4;font-weight:500}
+h2{font-size:clamp(27px,5vw,44px);font-weight:500;margin:10px 0 12px}
+p{font:15px/1.7 Arial,sans-serif;color:var(--muted);margin:12px auto;max-width:720px}
+.heart{font-size:34px;color:var(--pink);margin:8px}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.next{padding:11px 18px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.photo{margin:0;background:#ffffff0c;border:1px solid #ffffff20;border-radius:17px;padding:8px;overflow:hidden;min-width:0}
+.photo img{width:100%;height:clamp(170px,29vh,290px);object-fit:contain;object-position:center;border-radius:11px;display:block;background:#100d13}
+.photo.wide img{height:auto;max-height:42vh;object-fit:contain}
+.photo figcaption,.photo-caption{font:12px/1.5 Arial,sans-serif;color:#f7cbd7;padding:8px 3px 2px;text-align:center}
+.memory{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;text-align:center}
+.memory>div img{width:100%;max-height:45vh;object-fit:contain;border-radius:16px;border:1px solid #ffffff2b;background:#100d13;padding:6px}
+.bigdate{font-size:clamp(42px,8vw,70px);color:#ff9fb5;margin:18px 0}
+.duration{font-size:clamp(38px,8vw,68px);color:#ff9fb5;margin:12px 0;font-family:Arial,sans-serif;font-weight:700;letter-spacing:2px}
+.quote{font-size:clamp(18px,3vw,25px);line-height:1.6;color:#ffe5ec}
+footer{display:none}
+.final-actions{min-height:64px;align-items:center}
+.no-btn{background:#ffffff0d!important;color:#ffeaf0!important;border-color:#ffffff26!important}
+.yes-message{font-size:clamp(25px,5vw,42px);color:#ffb3c5;margin-top:22px}
+@media(max-width:700px){header{align-items:flex-start;flex-direction:column;padding:9px 12px;gap:7px}.brand{font-size:13px}nav{justify-content:flex-start;gap:5px}nav button{font-size:11px;padding:7px 9px}.page{padding:100px 10px 12px}.panel{border-radius:19px;padding:16px 12px}.grid{gap:8px}.photo img{height:clamp(125px,22vh,205px)}.memory{grid-template-columns:1fr;gap:10px}.memory>div img{max-height:25vh}p{font-size:13px}}
+@media(max-height:620px){.page{padding-top:82px}.panel{padding:13px 16px}.photo img{height:clamp(100px,22vh,160px)}.memory>div img{max-height:28vh}.actions{margin-top:12px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">MY <span>PRINCESS</span> ♡</div>
+  <nav id="nav">
+    <button class="active" data-page="0">Home</button>
+    <button data-page="1">Her moments</button>
+    <button data-page="2">My side</button>
+    <button data-page="3">Our date</button>
+    <button data-page="4">That call</button>
+    <button data-page="5">A note</button>
+    <button data-page="6">One last thing</button>
+  </nav>
+</header>
+<main>
+<section class="page active hero" id="p0">
+ <div class="panel">
+  <div class="eyebrow">A little place made with love</div>
+  <div class="heart">♡</div>
+  <h1>My Princess</h1>
+  <p>Some people make ordinary days feel special.<br>This little website is a collection of moments I want to keep close.</p>
+  <div class="actions"><button class="next" data-next="1">Open our little story →</button></div>
+ </div>
+</section>
+
+<section class="page" id="p1">
+ <div class="panel">
+  <div class="eyebrow">The person behind my favourite memories</div>
+  <h2>Her little gallery ♡</h2>
+  <p>A few pictures, a lot of memories, and one very special person.</p>
+  <div class="grid">
+   <figure class="photo"><img src="data:image/webp;base64,UklGRnAEAABXRUJQVlA4IGQEAADQIwCdASqqAGoAPuVkrFApJSQjKZTr2SAciWcAznQ+qGP3gH4l3AgIqAggGlFoTM9Kfxwin0qsfHmgmyP/OhnSYNhnosVjGWITcPZdb1Gmly7Qjop0/wx6ywK2R8P4gNsZhb4xIbP5nsliGzQkrJtfW45/dObVZHvZoutakXT2awPYwjjL/D5swypvnKbUswLT7un+dmxC/vnt+eof240xa2nRCXfVXdA2s1rPIk7UQzcbBAzeZua9QWuRnSRiySd5XkItVCbip1K//5UGyoJPALsGQ+Py140Ymxs43ouIq/pUsZTI3iGINWFWhVQlrF0gm+2vs1/z293ZKNANer/9BYOvTzG0SYhfVzK7yQUMFtExMJbcIKcdhPIDWoKJciKoia5i3U0AAPzosmFKZ0Gq9ZCJzypbBuqChIV4ZFoJ18PNdDZwi0gTeH97BhFo/i9+6PyuS3wgy+i3eWHEFGTX8Z7rc+IhNIBtq7FPFylS0qdk5n1Vq4kEb5SaEsr7WpLY9xV4dSl0wQ99nOfDUu2itPvbjQUrGNpXyWxmmRw9iCQlWVyR3utcL/WzyJBtLSMyTPHbGYAA4n1T6hXPrCi0k8vDd8OBQ46PseZeFK5hmVwM5UE5/ogEbME4Iy0IGIubuyRDJIKtvuGAuYrRHOtYwLsvBRjuzo33sHMz/oTrlLgdNk1fOu4+p1SU3U3vnBkPwRDVw858eyUi+aMNSuHI5NB66N6Ta+m4PTbq4e0h9VCzAe+pazKRk9pG6LtTiBn6KkaFhAYX3k6UBcr30xvhMelLQcJPsuaFTe8nRkOdTIKDG+AMEgVxh9A7V0EygH39rpu5Y+lTP+6TP4Fu6hz8zHO4BxKhHoKcZz1lJNBAjeO3STLtXyWVqCzTpcYx4pNrlhikYVkGi4kjm0kWFL15eQnTgKKBipVQ8tqAA3tHcuglRxMvJnO/zXtn05ANYperAlcy9MLUCVAo08qZfs7No3+CR8/ZpYVuu1YybUuu9TTTw1jXD+xs0C0rlGVJchp+kqYuy8n86tYkCIrixRXGvmAVmfnMCqT7eRH02G5dvbJYLwq8isffPbMiS4SjgfYUQZAltENr+4k0NG84MRkLpfP6QPsVDMu5/x7WiXM8RAqNOCOiEDPFHd5ObZQxrwCk2l1EZC1UFKm0uS3/t6smZek3t5NRiCSHEso1FL+goMRHd56Fc9B6grB5ZgBhkJuce7jHfA9mKHJM7rK2HtpUeknQ/dnIRUeFmMLbzOaita6r1IgmGpWDif7jZecNHhNJdS7icDxHZ4P9l3rid38cJQYBczA1oVEtHJrARlyjtYshKwBgZ5bA2MqqSRGpvjrTP8n3rkN/LSr6G1IrxAzQPUliDReJAjH6DCVmNUn83cC5iVxmARnGOvFnjei7MVjZ50ETp8PvRfw1Na2lpn6JHA4NBDIMmKZZcO9RpQdJGgZZqGG4k66YEfPq7QsBOjyvEdYhMrl+dNAJK7BqKAAaeAAAAA==" alt="Simerella photo one"><figcaption>Your smile makes even ordinary moments feel special. ♡</figcaption></figure>
+   <figure class="photo"><img src="data:image/webp;base64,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" alt="Simerella photo two"><figcaption>There is something so lovely about the way you are. ♡</figcaption></figure>
+   <figure class="photo"><img src="data:image/webp;base64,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" alt="Simerella photo three"><figcaption>Beautiful in your own effortless way. ♡</figcaption></figure>
+   <figure class="photo"><img src="data:image/webp;base64,UklGRpACAABXRUJQVlA4IIQCAACQFQCdASqqAFsAPuVwr1EpJqQnKTQ42SAciWkA0qwwCNdHkxhixY53bL4FjnzJ5tejJg/G8CiHyIDPpXkSwhIyWBuN3NPQ/E+QGCk1nBd6BeBateEGpqvSqIIkP/46IRym17TFg3hALXWJE8Wcv/MXnB85jLnPBNcWsCuTVAotoPBr2oycn4N06aFJGCLn2mKMXkY+WU+Xq8RHzH2vDoIuDoW8yH5sN+70oegwpsKNaao6hiAAAP7xTGQXcqEORJwtd85L0+zYyDbs2owdQBYQknDmeuY+vtXej5l6h9pHkbI9jmidF33mJ02UiAvLOP0C1LSYnO82SSwKnZEPSVGYMA+hptdSwiLgRzpv4U0MV1jicMa3Xqyg4Oj+VNoQTGeyWMiyILZ7ZrTHD6ahAEBDDEGSg53+wdN5q3BDrg0AVmDe6Mv8h/R8qOVVDuz90oXxXypN4FF3a5hZPcxsILoQf5tPOWdEmQojsbwe7kK/Muj55lIS+zd3VDeijcWPVR5QOWZRMmMT7iciNvYtmA1+69XuTvwwEHn4FksbB7wsQ4ELsRNOZjaKHoA/Z3jt7y9Za0N0Wq/mSLIwSgWKSmsVNKRO2/4Uf3PKB+KF+3XryhuTTGatNzmkWEXuRGVwL3xBsNVu/yvbvmlir5jt3kzw808RfS+Gbe5JL3Vbvd/ynf26h4fbinvseDCbdlTKuzxYxKxttYvyKh4vieY7yN1C2FSMpgY0TAp4tVpQubHhh6oWB3ltNIjxZd4hzCn88ItnOQlFUdxkbqF3+RuhgCocM498bh/0aEnSn/Fk6MfZbpux4zwMU71g/LV40ULLAS29aPIVGuaCOWxeyp50myJwEVAAAA==" alt="Simerella photo four"><figcaption>Every little detail about you is special to me. ♡</figcaption></figure>
+  </div>
+  <div class="actions"><button class="next" data-next="2">Next →</button></div>
+ </div>
+</section>
+
+<section class="page" id="p2">
+ <div class="panel memory">
+  <div><div class="eyebrow">And here's my side</div><h2>My Side ♡</h2>
+  <p>I may not always find the perfect words, but I want you to know that I love you and that you are very important to me. You have a special place in my life, and even the smallest moments with you mean a lot to me.</p>
+  <div class="heart">♡</div></div>
+  <div><img src="data:image/webp;base64,UklGRoQFAABXRUJQVlA4IHgFAABQKACdASqqAF0APuVgq06pJSQmLhI8iSAciWMAy2DejbbD7O1FfMwQAfXrBN0l6BbQE3tiGoxu+fbWDYXBBkydA0kpl/IIJCWVoxe21hmU4Mn+wxOrNHMikSfQED1ZuT5tTHzCQbDoepvS4iwWtXX+I3uWHQSeVgq89/wcydYo6wK9kUd+TIf5Pdu/X0W+r8b2ofMo8Tck5N2o0BqOZftOFxy8RBUuOTJxMIps3rnZwRQ1qI8YSEfZyKfbAoF1TZdBR0cplE1I6qOaY/m8b1Nt54wxfIiI5UzRSojkvqDNdU1AOI1rqYvUSifBgiHp7InzN3hjZJg7t0/wZgGSfZK3G/ArVqyRn+0jjMZsiMxpc12VoF6Uzk8ak0++6QQW5ldg9fBJt1T0l3J/58o571qmv3EcO6gpuGEChbCt7ptAOY4+vK3s5/rPcLNIAP7nKP6VuMcv0iCwjCLFwP8ugd67jPXuvQH8+O89rgYV9OKvvr9mLVQaISP++YQw7XLQY/5MlHsltNA0JGM6RpBPDe/FITAKlE6N0vRTzZZAaG5J1DSUttORXmHvi6cDMBqHnW0eSKD1LVcNhlG6CipMG/4kogECLc/fSTT9NN/gjg+C5hCEW+4Y9BMzFrFlIcQ1ZASVOoTZYm5kV0BU24sRWa7wPuxKU7qzHMGMrlk57rqIKer37Z7cwAiJA12vbgW5c20HDt77sOtO7fOiueMz0EXpTdEwwdE6yr04jlUoUSaKeJLdNWH8w8vHyMWiYCtf5pxKHcgREhqd4wO6ugfSgKn6NbD4vRk4bGBmcEv+uBFskEHn3zkBsI3+hj/yiBHKI8IPCN5LDK+AtJZ6vT+8FxBt5r52tmzWlvnGGHSlYJIN0BD7ru/OIejcfcifFePfXP2ZIIyC44HgUHReJsPA8Xn5Is/LERydDqQtgCe224MutMTmaD2Dw8JpR1wvkM7HWZbbdSGmi5QctOBPYXrAoChfFRHWiv22A/L+sRFndUAi+dHIb+SOHgdRRt7j6UTtmJ01h9JgAhm2/QOArW6cCX2Pd1/kEj1EGM6sTJjL7UYnPerhCqify2MjtlXpiUyCPaF1xlbEHTSI54eHeDlJbmNAnViMBjm6ueDX1WZ0Wn+VhweZDMh7Gq81x2Gr6SJ+Bi0oiry6Br9SuoN86QDDzBMJ3o4kBIo7BH/qFvQWVl4kVJAD9TOMgaR67W8U1NbkYpKZHTO5NTtAaQNgUax0mWvvNdnYmFJ8yuSphvedz9ToQTh20/dSWeu9Q0KvXlv57idJwv9yAxjTmTC7kGCXr9ZstNjPfnzUpgrM3rmGlgHkP5jL03e9UyneMqat1mZ0uweQlKTWWt8lldadRqUv5ke1uxn69iAybMB4ol7gbDcqJmbP0cBkstZKKSX1CT311+LlX9hJ4OmNrS9nV2OYULRQBTBdYrP5lchoFjm0glpkCC5WK5iQoEaLUeLD74np4eBXA77sg5r7qgFOTcQX9l2DktsFyh5hOemgek+MPw7tppvuuUD6BRGonJ3vH7ItkhpK2ZMBaYEejsr3KjY0jhEtJlsuE5LORgXUT2YpaH99Ixvi/YPw9+fwKc2Ns2AzpQhGnZa7MZTrOl/ov6uoI1CFnsNTFFvtYMuKsL9VeGoGWI+DQj100jxyOD6aTpjHDb02WKuq4MkPqNMjfkxDE62mN5jxlOKL/AbY0CRxWyPCOejHEvkjnGg10gQrcyJZy8JqLi2A/mmxBNbl7emxyIxidHKTz6YbmgGBWtSc7jlhoH9aYG3pmBvlG4qLl2PuMI7n8172tVVPihM4plEnntA2xsSfbbi0KUVL8kJTC2u5lvMy7fh3Ps4U0DhNMN1o5RZjiic+qQAAAA==" alt="My photo"><p class="photo-caption">My side of this little story. ♡</p></div>
+ </div>
+ <div class="actions"><button class="next" data-next="3">Next →</button></div>
+</section>
+
+<section class="page hero" id="p3">
+ <div class="panel">
+  <div class="eyebrow">A date to keep close</div>
+  <h2>One special day</h2>
+  <div class="bigdate">02 · 12 · 2026</div>
+  <p>The day we met. A date I will always keep close to my heart. ♡</p>
+  <div class="heart">♡</div>
+  <div class="actions"><button class="next" data-next="4">Next →</button></div>
+ </div>
+</section>
+
+<section class="page" id="p4">
+ <div class="panel">
+  <div class="eyebrow">A memory from our call</div>
+  <h2>42 minutes, 21 seconds</h2>
+  <div class="duration">42:21</div>
+  <p>Just one call screenshot, but a memory worth saving. Sometimes the simplest moments become the sweetest ones.</p>
+  <figure class="photo wide"><img src="data:image/webp;base64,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" alt="Our video call screenshot"><figcaption>That call ♡</figcaption></figure>
+  <div class="actions"><button class="next" data-next="5">One last thing →</button></div>
+ </div>
+</section>
+
+<section class="page hero" id="p5">
+ <div class="panel">
+  <div class="eyebrow">A small note for you</div>
+  <h2>A little note for you, ♡</h2>
+  <p class="quote">Thank you for being a beautiful part of my days. I may not always find the perfect words, but I hope you know that you are special to me. Here's to more calls, more smiles, more memories, and many little moments together.</p>
+  <div class="heart">Always with a smile, ♡</div>
+  <p>Made with care, just for you.</p>
+  <div class="actions"><button class="next" data-next="0">Read it again ↺</button></div>
+ </div>
+</section>
+<section class="page hero" id="p6">
+ <div class="panel final-panel">
+  <div class="eyebrow">One last question</div>
+  <h2>Do you love me? ♡</h2>
+  <div class="actions final-actions">
+   <button class="next" id="yesBtn" type="button">YES ♡</button>
+   <button class="next no-btn" id="noBtn" type="button">NO</button>
+  </div>
+  <div id="yesMessage" class="yes-message" aria-live="polite"></div>
+  <div class="actions"><button class="next" data-next="5">Back</button></div>
+ </div>
+</section>
+</main>
+<footer>Made with ♡ · A little world of us</footer>
+<script>
+const pages=[...document.querySelectorAll('.page')];
+const nav=[...document.querySelectorAll('nav button')];
+function showPage(n){
+ const i=Math.max(0,Math.min(pages.length-1,n));
+ pages.forEach((p,k)=>p.classList.toggle('active',k===i));
+ nav.forEach((b,k)=>b.classList.toggle('active',k===i));
+}
+nav.forEach(b=>b.addEventListener('click',()=>showPage(Number(b.dataset.page))));
+document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>showPage(Number(b.dataset.next))));
+const noBtn=document.getElementById('noBtn');
+function moveNo(){
+ const panel=document.querySelector('#p6 .panel');
+ const maxX=Math.max(0,Math.min(120,(panel.clientWidth-noBtn.offsetWidth)/2));
+ const maxY=55;
+ const x=(Math.random()*2-1)*maxX;
+ const y=(Math.random()*2-1)*maxY;
+ noBtn.style.transform=`translate(${x}px,${y}px)`;
+}
+noBtn.addEventListener('pointerenter',moveNo);
+noBtn.addEventListener('click',moveNo);
+document.getElementById('yesBtn').addEventListener('click',()=>{
+ document.getElementById('yesMessage').textContent='GOOD GIRL! ❤️🥹';
+ noBtn.style.display='none';
+});
+</script>
+</body>
+</html>
