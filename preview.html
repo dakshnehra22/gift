@@ -1,0 +1,451 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Mumma ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #fff8fa;
+    color: #754c5c;
+    overflow-x: hidden;
+}
+
+.hero {
+    min-height: 100vh;
+    background: linear-gradient(145deg,#ffe1eb,#fff4ec,#fbd7e4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 700px;
+    position: relative;
+    z-index: 2;
+    animation: appear 1.5s ease;
+}
+
+.small-title {
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    font-size: 12px;
+    color: #b66c88;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(45px, 9vw, 82px);
+    color: #ad5576;
+    line-height: 1.15;
+}
+
+.hero h1 span {
+    display: block;
+    color: #d17d9c;
+    font-style: italic;
+}
+
+.hero p {
+    font-size: 16px;
+    line-height: 2;
+    margin-top: 25px;
+    color: #805969;
+}
+
+.main-btn {
+    display: inline-block;
+    margin-top: 32px;
+    padding: 15px 35px;
+    background: #b75d7e;
+    color: white;
+    text-decoration: none;
+    border-radius: 40px;
+    border: none;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 8px 25px #c77d9b55;
+    transition: .3s;
+}
+
+.main-btn:hover {
+    transform: translateY(-4px);
+    background: #9f496a;
+}
+
+.flower {
+    position: absolute;
+    font-size: 45px;
+    opacity: .55;
+    animation: float 5s infinite ease-in-out;
+}
+
+.f1 { top: 12%; left: 9%; }
+.f2 { top: 20%; right: 10%; animation-delay: 1s; }
+.f3 { bottom: 13%; left: 12%; animation-delay: 2s; }
+.f4 { bottom: 12%; right: 10%; animation-delay: 1.5s; }
+
+section {
+    padding: 90px 20px;
+    text-align: center;
+}
+
+.section-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #c17b96;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 6vw, 48px);
+    color: #a95374;
+    margin-bottom: 25px;
+}
+
+.intro {
+    max-width: 680px;
+    margin: auto;
+    font-size: 16px;
+    line-height: 2.1;
+    color: #856473;
+}
+
+.divider {
+    color: #d58ba5;
+    font-size: 28px;
+    margin: 25px 0;
+}
+
+.love-section {
+    background: #fff0f4;
+}
+
+.cards {
+    max-width: 950px;
+    margin: 45px auto 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    padding: 35px 22px;
+    border-radius: 22px;
+    box-shadow: 0 8px 30px #c68ba51c;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+}
+
+.card .emoji {
+    font-size: 38px;
+    margin-bottom: 18px;
+}
+
+.card h3 {
+    font-family: 'Playfair Display', serif;
+    color: #ad5878;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    font-size: 13px;
+    line-height: 1.9;
+    color: #95717e;
+}
+
+.letter-section {
+    background: #fff8fa;
+}
+
+.letter {
+    max-width: 720px;
+    margin: 35px auto 0;
+    padding: 45px 35px;
+    background: white;
+    border-radius: 25px;
+    border: 1px solid #f4dce5;
+    box-shadow: 0 12px 40px #bd82931c;
+    text-align: left;
+    line-height: 2.2;
+    font-size: 15px;
+    color: #795666;
+}
+
+.letter .dear {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: #b65e7e;
+    margin-bottom: 15px;
+}
+
+.signature {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    color: #b65e7e;
+    margin-top: 20px;
+}
+
+.surprise-section {
+    background: linear-gradient(145deg,#fbdce7,#fff0e9);
+}
+
+.surprise-box {
+    max-width: 650px;
+    margin: auto;
+}
+
+.gift {
+    font-size: 75px;
+    margin: 25px 0;
+    animation: float 3s infinite ease-in-out;
+}
+
+#surpriseMessage {
+    display: none;
+    background: white;
+    border-radius: 22px;
+    padding: 35px 25px;
+    margin-top: 30px;
+    line-height: 2;
+    color: #a95374;
+    font-size: 16px;
+    animation: appear .8s ease;
+}
+
+footer {
+    background: #ad5878;
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+    line-height: 2;
+    font-size: 13px;
+}
+
+footer span {
+    color: #ffe0eb;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-17px) rotate(5deg); }
+}
+
+@media(max-width:600px) {
+    section { padding: 65px 18px; }
+    .letter { padding: 30px 22px; }
+    .flower { font-size: 30px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HOME -->
+<div class="hero">
+
+    <div class="flower f1">🌸</div>
+    <div class="flower f2">🌷</div>
+    <div class="flower f3">🌼</div>
+    <div class="flower f4">💗</div>
+
+    <div class="hero-content">
+        <div class="small-title">A Special Day For Someone Special</div>
+
+        <h1>
+            Happy Birthday
+            <span>Mumma ❤️</span>
+        </h1>
+
+        <p>
+            Today is not just your birthday,<br>
+            it is a celebration of the most beautiful
+            person in my life.
+        </p>
+
+        <a href="#welcome" class="main-btn">
+            A Little Surprise For You ↓
+        </a>
+    </div>
+</div>
+
+<!-- INTRO -->
+<section id="welcome">
+    <div class="section-label">My Favourite Person</div>
+
+    <h2>Dear Mumma 🌷</h2>
+
+    <div class="intro">
+        You are the reason behind my happiness.
+        Your love makes my life beautiful, and
+        your smile makes every day special.
+
+        <div class="divider">♡ ✿ ♡</div>
+
+        I may not say it every day, but I am
+        truly thankful to have you in my life.
+        You are my biggest blessing.
+    </div>
+</section>
+
+<!-- LOVE CARDS -->
+<section class="love-section">
+    <div class="section-label">A Few Little Things</div>
+    <h2>Why You Are So Special</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="emoji">❤️</div>
+            <h3>Your Love</h3>
+            <p>Your love makes me feel safe and happy every single day.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🌸</div>
+            <h3>Your Smile</h3>
+            <p>Your smile makes even my difficult days beautiful.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🫶</div>
+            <h3>Your Care</h3>
+            <p>You always think about me and make everything better.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- LETTER -->
+<section class="letter-section">
+    <div class="section-label">From My Heart</div>
+    <h2>A Letter For You 💌</h2>
+
+    <div class="letter">
+        <div class="dear">My Dearest Mumma,</div>
+
+        I don't know how to explain how much you
+        mean to me.
+
+        Thank you for loving me, caring for me,
+        supporting me and always standing beside me.
+
+        Thank you for every little thing you do.
+        I know I cannot always express my feelings,
+        but I love you more than words can ever say.
+
+        I wish you a life full of happiness,
+        good health, peace and beautiful moments.
+
+        May all your dreams come true and may
+        your smile always stay on your face.
+
+        <br><br>
+
+        You are not just my mother,
+        you are my best friend and my biggest blessing.
+
+        <div class="signature">
+            Lots of Love,<br>
+            Your Little Girl ❤️
+        </div>
+    </div>
+</section>
+
+<!-- SURPRISE -->
+<section class="surprise-section">
+    <div class="surprise-box">
+
+        <div class="section-label">One Last Thing</div>
+        <h2>A Little Birthday Surprise 🎁</h2>
+
+        <div class="gift">🎀</div>
+
+        <p class="intro">
+            I have one more thing to tell you.
+            Open this little surprise!
+        </p>
+
+        <button class="main-btn" onclick="openSurprise()">
+            Open My Heart ❤️
+        </button>
+
+        <div id="surpriseMessage">
+            <h2 style="font-size:32px;">I LOVE YOU MUMMA! ❤️</h2>
+
+            No matter how old I become,
+            I will always be your little girl.
+
+            <br><br>
+
+            Thank you for being my mother.
+            I am so lucky to have you.
+
+            <br><br>
+
+            Happy Birthday once again! 🌷🎂
+
+            <div style="font-size:35px;margin-top:15px;">
+                💗 🌸 💗
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    Made with <span>♥</span> and lots of love.
+
+    <br>
+    For the most special Mumma in the world.
+
+    <br><br>
+    <span>Happy Birthday! 🎂</span>
+</footer>
+
+<script>
+function openSurprise() {
+    const message = document.getElementById("surpriseMessage");
+
+    message.style.display = "block";
+
+    message.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+</script>
+
+</body>
+</html>
